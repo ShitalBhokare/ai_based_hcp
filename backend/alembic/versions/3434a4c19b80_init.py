@@ -1,8 +1,8 @@
-"""added the interaction model
+"""init
 
-Revision ID: 37ce806f5e1b
+Revision ID: 3434a4c19b80
 Revises: 
-Create Date: 2026-03-14 14:45:06.671071
+Create Date: 2026-03-14 18:50:38.548546
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '37ce806f5e1b'
+revision: str = '3434a4c19b80'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -27,15 +27,15 @@ def upgrade() -> None:
     sa.Column('interaction_type', sa.String(length=100), nullable=True),
     sa.Column('interaction_date', sa.DateTime(), nullable=True),
     sa.Column('interaction_time', sa.Time(), nullable=True),
-    sa.Column('attendees', sa.Text(), nullable=False),
-    sa.Column('topics', sa.Text(), nullable=False),
-    sa.Column('materials', sa.Text(), nullable=False),
-    sa.Column('samples', sa.Text(), nullable=False),
-    sa.Column('sentiment', sa.String(length=50), nullable=False),
-    sa.Column('outcomes', sa.Text(), nullable=False),
-    sa.Column('followup', sa.Text(), nullable=False),
-    sa.Column('summary', sa.Text(), nullable=False),
-    sa.Column('entities', sa.Text(), nullable=False),
+    sa.Column('attendees', sa.Text(), nullable=True),
+    sa.Column('topics', sa.Text(), nullable=True),
+    sa.Column('materials', sa.Text(), nullable=True),
+    sa.Column('samples', sa.Text(), nullable=True),
+    sa.Column('sentiment', sa.String(length=50), nullable=True),
+    sa.Column('outcomes', sa.Text(), nullable=True),
+    sa.Column('followup', sa.Text(), nullable=True),
+    sa.Column('summary', sa.Text(), nullable=True),
+    sa.Column('entities', sa.Text(), nullable=True),
     sa.Column('created_at', sa.DateTime(), nullable=False),
     sa.Column('updated_at', sa.DateTime(), nullable=False),
     sa.PrimaryKeyConstraint('interaction_id')

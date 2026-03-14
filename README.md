@@ -30,6 +30,7 @@ The HCP Interaction System is an AI-first CRM module designed for pharmaceutical
 - **Conversational Chat Interface** — Describe the interaction in plain English to the AI Assistant, which uses a LangGraph agent to extract structured data and log it automatically.
 
 The system leverages:
+
 - **Groq** (`gemma2-9b-it`) as the LLM backbone
 - **LangGraph** for stateful, tool-calling agent orchestration
 - **Whisper** for optional voice-to-text transcription
@@ -87,36 +88,39 @@ The system leverages:
 ## Tech Stack
 
 ### Frontend
-| Technology | Purpose |
-|---|---|
-| React 18 | UI framework |
-| Redux Toolkit | Global state management |
-| Axios | HTTP client |
-| Lucide React | Icon library |
-| React Hot Toast | Notifications |
-| Vite | Build tool & dev server |
-| CSS Variables | Theming system |
-| Google Inter | Typography |
+
+| Technology      | Purpose                 |
+| --------------- | ----------------------- |
+| React 18        | UI framework            |
+| Redux Toolkit   | Global state management |
+| Axios           | HTTP client             |
+| Lucide React    | Icon library            |
+| React Hot Toast | Notifications           |
+| Vite            | Build tool & dev server |
+| CSS Variables   | Theming system          |
+| Google Inter    | Typography              |
 
 ### Backend
-| Technology | Purpose |
-|---|---|
-| FastAPI | REST API framework |
-| SQLAlchemy (Async) | ORM & database layer |
-| asyncpg | Async PostgreSQL driver |
-| LangGraph | Agent orchestration graph |
-| LangChain | LLM tooling & abstractions |
-| langchain-groq | Groq LLM integration |
-| Pydantic v2 | Request/response validation |
-| faster-whisper | Local voice transcription |
-| uv | Python dependency manager |
-| uuid6 | UUID v7 primary keys |
+
+| Technology         | Purpose                     |
+| ------------------ | --------------------------- |
+| FastAPI            | REST API framework          |
+| SQLAlchemy (Async) | ORM & database layer        |
+| asyncpg            | Async PostgreSQL driver     |
+| LangGraph          | Agent orchestration graph   |
+| LangChain          | LLM tooling & abstractions  |
+| langchain-groq     | Groq LLM integration        |
+| Pydantic v2        | Request/response validation |
+| faster-whisper     | Local voice transcription   |
+| uv                 | Python dependency manager   |
+| uuid6              | UUID v7 primary keys        |
 
 ### Infrastructure
-| Technology | Purpose |
-|---|---|
-| PostgreSQL | Primary database |
-| Groq API | LLM inference (`gemma2-9b-it`) |
+
+| Technology | Purpose                        |
+| ---------- | ------------------------------ |
+| PostgreSQL | Primary database               |
+| Groq API   | LLM inference (`gemma2-9b-it`) |
 
 ---
 
@@ -219,13 +223,13 @@ repo/
 
 Ensure the following are installed before setup:
 
-| Tool | Version | Install |
-|---|---|---|
-| Node.js | v18+ | https://nodejs.org |
-| npm | v9+ | Comes with Node |
-| Python | 3.10+ | https://python.org |
-| uv | latest | `pip install uv` |
-| PostgreSQL | 14+ | https://postgresql.org |
+| Tool       | Version | Install                |
+| ---------- | ------- | ---------------------- |
+| Node.js    | v18+    | https://nodejs.org     |
+| npm        | v9+     | Comes with Node        |
+| Python     | 3.10+   | https://python.org     |
+| uv         | latest  | `pip install uv`       |
+| PostgreSQL | 14+     | https://postgresql.org |
 
 ---
 
@@ -245,7 +249,7 @@ DATABASE_URL=postgresql+asyncpg://username:password@localhost:5432/hcp_crm
 
 ```env
 # Base URL of your FastAPI backend
-VITE_API_BASE_URL=http://localhost:8000
+VITE_API_BASE_URL=http://localhost:7070
 ```
 
 ---
@@ -266,15 +270,20 @@ cp .env.example .env
 # 4. Start PostgreSQL via Docker
 docker-compose up -d
 
-# 5. Run database migrations
+# 5. Delete the versions folder data of alembic
+
+# 6. Run the database migrations
+uv run alembic revision --autogenerate -m "init"
+
+# 7. Run database migrations
 uv run alembic upgrade head
 
-# 6. Start the backend server
-uv run uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
+# 8. Start the backend server
+uv run uvicorn src.main:app --reload --host 0.0.0.0 --port 7070
 ```
 
-Backend runs at: `http://localhost:8000`  
-Interactive API docs: `http://localhost:8000/docs`
+Backend runs at: `http://localhost:7070`
+Interactive API docs: `http://localhost:7070/docs`
 
 ---
 
@@ -288,7 +297,7 @@ cd frontend
 npm install
 
 # 3. Create the .env file
-echo "VITE_API_BASE_URL=http://localhost:8000" > .env
+echo "VITE_API_BASE_URL=http://localhost:7070" > .env
 
 # 4. Start the development server
 npm run dev
@@ -303,12 +312,14 @@ Frontend runs at: `http://localhost:5173`
 Open two terminals:
 
 **Terminal 1 — Backend:**
+
 ```bash
 cd backend
 uv run uvicorn src.main:app --reload
 ```
 
 **Terminal 2 — Frontend:**
+
 ```bash
 cd frontend
 npm run dev
@@ -343,13 +354,13 @@ User Message
 
 ### Tool Definitions
 
-| # | Tool | Description |
-|---|---|---|
-| 1 | `log_interaction` | Extracts structured data from natural language and writes a new `Interaction` row directly to PostgreSQL. Uses the LLM to infer fields like sentiment, topics, and follow-ups from conversational input. |
-| 2 | `edit_interaction` | Fetches an existing interaction by UUID and applies partial updates. Only fields explicitly provided are overwritten — blank values preserve existing DB data. |
-| 3 | `get_interactions` | Retrieves all interactions or a single record by UUID from the database. Returns JSON-formatted interaction data for the agent to reason over. |
-| 4 | `summarize_interaction` | Sends raw interaction notes to the LLM and returns a clean 3–5 sentence professional summary. Called before `log_interaction` when input is verbose. |
-| 5 | `extract_entities` | Prompts the LLM to extract structured clinical/commercial entities from notes: products, diseases, competitors, drug names, and HCP objections. Returns a JSON object. |
+| #   | Tool                    | Description                                                                                                                                                                                              |
+| --- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `log_interaction`       | Extracts structured data from natural language and writes a new `Interaction` row directly to PostgreSQL. Uses the LLM to infer fields like sentiment, topics, and follow-ups from conversational input. |
+| 2   | `edit_interaction`      | Fetches an existing interaction by UUID and applies partial updates. Only fields explicitly provided are overwritten — blank values preserve existing DB data.                                           |
+| 3   | `get_interactions`      | Retrieves all interactions or a single record by UUID from the database. Returns JSON-formatted interaction data for the agent to reason over.                                                           |
+| 4   | `summarize_interaction` | Sends raw interaction notes to the LLM and returns a clean 3–5 sentence professional summary. Called before `log_interaction` when input is verbose.                                                     |
+| 5   | `extract_entities`      | Prompts the LLM to extract structured clinical/commercial entities from notes: products, diseases, competitors, drug names, and HCP objections. Returns a JSON object.                                   |
 
 ### Example Agent Prompt
 
@@ -360,6 +371,7 @@ She was positive but raised pricing concerns. Follow up with report next week.
 ```
 
 The agent will:
+
 1. Call `summarize_interaction` → clean summary
 2. Call `extract_entities` → `{ products: ["OncoBoost"], diseases: [], ... }`
 3. Call `log_interaction` → writes to DB with all extracted fields
@@ -372,29 +384,30 @@ Base URL: `http://localhost:8000`
 
 ### Interactions
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/v1/interaction/user/interaction` | Create a new interaction |
-| `GET` | `/v1/interaction/user/interactions` | Get all interactions |
-| `GET` | `/v1/interaction/user/interaction?interaction_id={id}` | Get single interaction |
-| `PUT` | `/v1/interaction/user/interaction` | Update an interaction |
-| `DELETE` | `/v1/interaction/user/interaction` | Delete an interaction (ID in body) |
+| Method   | Endpoint                                               | Description                        |
+| -------- | ------------------------------------------------------ | ---------------------------------- |
+| `POST`   | `/v1/interaction/user/interaction`                     | Create a new interaction           |
+| `GET`    | `/v1/interaction/user/interactions`                    | Get all interactions               |
+| `GET`    | `/v1/interaction/user/interaction?interaction_id={id}` | Get single interaction             |
+| `PUT`    | `/v1/interaction/user/interaction`                     | Update an interaction              |
+| `DELETE` | `/v1/interaction/user/interaction`                     | Delete an interaction (ID in body) |
 
 ### AI Agent
 
-| Method | Endpoint | Description |
-|---|---|---|
+| Method | Endpoint                    | Description                     |
+| ------ | --------------------------- | ------------------------------- |
 | `POST` | `/v1/interaction/user/chat` | Send message to LangGraph agent |
 
 ### Transcription
 
-| Method | Endpoint | Description |
-|---|---|---|
+| Method | Endpoint             | Description                                   |
+| ------ | -------------------- | --------------------------------------------- |
 | `POST` | `/api/v1/transcribe` | Upload audio blob, returns Whisper transcript |
 
 ### Request / Response Examples
 
 **POST `/v1/interaction/user/interaction`**
+
 ```json
 {
   "hcp_name": "Dr. Priya Sharma",
@@ -414,6 +427,7 @@ Base URL: `http://localhost:8000`
 ```
 
 **POST `/v1/interaction/user/chat`**
+
 ```json
 {
   "message": "Met Dr. Sharma today, discussed OncoBoost, positive sentiment",
@@ -429,6 +443,7 @@ Base URL: `http://localhost:8000`
 ## Features
 
 ### Log Interaction Form
+
 - HCP name, interaction type (Meeting / Call / Visit / Email / Conference)
 - Date and time pickers
 - Attendees input
@@ -441,6 +456,7 @@ Base URL: `http://localhost:8000`
 - Form resets fully after successful submission
 
 ### AI Chat Assistant
+
 - Right-panel conversational interface
 - Full message history sent with each request (multi-turn context)
 - Typing indicator with animated dots
@@ -448,17 +464,20 @@ Base URL: `http://localhost:8000`
 - Syncs extracted form fields back to the Log form via Redux
 
 ### History Tab
+
 - Paginated table of all logged interactions
 - Columns: HCP Name, Type, Date, Sentiment
 - 👁️ **View** — full detail modal with all fields
 - ✏️ **Edit** — loads record into Edit tab, pre-fills all fields
 
 ### Edit Tab
+
 - Pre-filled from selected interaction
 - Handles both `"YYYY-MM-DDTHH:MM:SS"` and `"YYYY-MM-DD HH:MM:SS"` date formats
 - Clears after successful save
 
 ### Delete Tab
+
 - Lists all interactions
 - Two-step confirm (`Delete` → `Sure? / Cancel`) to prevent accidents
 - Removes row from Redux state immediately after deletion
