@@ -1,0 +1,41 @@
+.sentiment-group {
+    display: flex;
+    gap: 10px;
+}
+
+.sentiment-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--surface);
+    transition: all .15s;
+    user-select: none;
+}
+
+.sentiment-option input {
+    display: none;
+}
+
+.sentiment-option:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, white);
+}
+
+.sentiment-option.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, white);
+    font-weight: 600;
+}
+
+.sentiment-icon {
+    font-size: 16px;
+}

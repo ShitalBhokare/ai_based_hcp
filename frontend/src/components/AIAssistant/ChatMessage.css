@@ -1,0 +1,74 @@
+.cm-wrapper {
+    display: flex;
+    gap: 8px;
+    animation: fadeSlideIn .2s ease;
+    max-width: 92%;
+}
+
+.cm-user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.cm-assistant {
+    align-self: flex-start;
+}
+
+.cm-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.cm-avatar span {
+    font-size: 9px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: .03em;
+}
+
+.cm-bubble {
+    padding: 9px 13px;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cm-assistant .cm-bubble {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-bottom-left-radius: 3px;
+}
+
+.cm-user .cm-bubble {
+    background: var(--primary);
+    border-bottom-right-radius: 3px;
+}
+
+.cm-text {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+}
+
+.cm-user .cm-text {
+    color: white;
+}
+
+.cm-time {
+    font-size: 10px;
+    color: var(--text-muted);
+    align-self: flex-end;
+}
+
+.cm-user .cm-time {
+    color: rgba(255, 255, 255, .6);
+}

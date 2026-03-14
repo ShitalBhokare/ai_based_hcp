@@ -1,0 +1,111 @@
+.et-wrapper {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.et-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 32px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+.et-header {
+    margin-bottom: 4px;
+}
+
+.et-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -.02em;
+}
+
+.et-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+.et-row-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.et-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.et-sentiment-group {
+    display: flex;
+    gap: 10px;
+}
+
+.et-sentiment-opt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--surface);
+    transition: all .15s;
+    user-select: none;
+}
+
+.et-sentiment-opt input {
+    display: none;
+}
+
+.et-sentiment-opt:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.et-sent-active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, white);
+    font-weight: 600;
+}
+
+.et-save-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    background: var(--primary);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    margin-top: 6px;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, .3);
+    transition: background .15s, transform .1s;
+}
+
+.et-save-btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.et-save-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}

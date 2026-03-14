@@ -1,0 +1,265 @@
+.lif-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    height: 100%;
+}
+
+.lif-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.lif-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -.02em;
+}
+
+.lif-reset-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all .15s;
+}
+
+.lif-reset-btn:hover {
+    background: var(--surface-2);
+    color: var(--text-primary);
+}
+
+.lif-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+.lif-row-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.lif-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.lif-textarea-wrap {
+    position: relative;
+}
+
+.lif-mic-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    transition: color .15s;
+}
+
+.lif-mic-btn:hover {
+    color: var(--primary);
+}
+
+.lif-voice-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    color: #0369a1;
+    background: #f0f9ff;
+    border: 1.5px solid #bae6fd;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background .15s;
+}
+
+.lif-voice-btn:hover {
+    background: #e0f2fe;
+}
+
+.lif-ai-suggestions {
+    background: linear-gradient(135deg, #f0fdf4, #f0f9ff);
+    border: 1.5px solid #bbf7d0;
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    animation: fadeSlideIn .2s ease;
+}
+
+.lif-ai-suggestions-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #16a34a;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.lif-suggestion-chip {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: #15803d;
+    background: white;
+    border: 1px solid #86efac;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all .15s;
+}
+
+.lif-suggestion-chip:hover {
+    background: #dcfce7;
+    border-color: #4ade80;
+}
+
+.lif-submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    background: var(--primary);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background .15s, transform .1s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, .3);
+}
+
+.lif-submit-btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, .4);
+    transform: translateY(-1px);
+}
+
+.lif-submit-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.lif-spinner {
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgba(255, 255, 255, .3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+}
+
+/* Recording state — textarea glows red */
+.lif-textarea-recording {
+    border-color: #f87171 !important;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2) !important;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+/* Mic button — active (recording) state */
+.lif-mic-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 5px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    transition: color .15s, background .15s;
+}
+
+.lif-mic-btn:hover {
+    color: var(--primary);
+}
+
+.lif-mic-active {
+    color: #dc2626 !important;
+    background: #fef2f2 !important;
+    animation: mic-pulse 1.2s ease infinite;
+}
+
+/* Pulsing dot next to label */
+.lif-listening-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #dc2626;
+    text-transform: none;
+    letter-spacing: 0;
+    vertical-align: middle;
+}
+
+.lif-recording-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #dc2626;
+    animation: mic-pulse 1s ease infinite;
+    flex-shrink: 0;
+}
+
+@keyframes mic-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

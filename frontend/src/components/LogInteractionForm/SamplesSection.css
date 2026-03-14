@@ -1,0 +1,107 @@
+.ss-wrapper {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+}
+
+.ss-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.ss-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.ss-add-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    color: #7c3aed;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.ss-add-btn:hover {
+    background: #ede9fe;
+}
+
+.ss-input-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+    animation: fadeSlideIn .15s ease;
+}
+
+.ss-qty {
+    width: 70px;
+    flex-shrink: 0;
+}
+
+.ss-confirm-btn {
+    padding: 0 12px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.ss-confirm-btn:hover {
+    background: #6d28d9;
+}
+
+.ss-empty {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.ss-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ss-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    color: #5b21b6;
+}
+
+.ss-qty-badge {
+    margin-left: auto;
+    font-weight: 600;
+    font-size: 11px;
+    color: #7c3aed;
+}
+
+.ss-item button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #7c3aed;
+    display: flex;
+    align-items: center;
+    padding: 0;
+}

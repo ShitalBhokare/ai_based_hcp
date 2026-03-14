@@ -1,0 +1,120 @@
+.dt-wrapper {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dt-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.dt-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -.02em;
+}
+
+.dt-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.dt-refresh-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-secondary);
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all .15s;
+}
+
+.dt-refresh-btn:hover {
+    background: var(--border);
+}
+
+.dt-refresh-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.dt-warning {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px;
+    background: #fff7ed;
+    border: 1.5px solid #fed7aa;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #c2410c;
+}
+
+/* Confirm row highlight */
+.dt-row-confirm {
+    background: #fff7ed !important;
+}
+
+.dt-confirm-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dt-confirm-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #c2410c;
+}
+
+.dt-confirm-yes {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    background: var(--danger);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.dt-confirm-yes:hover {
+    background: #b91c1c;
+}
+
+.dt-confirm-no {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-secondary);
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.dt-confirm-no:hover {
+    background: var(--border);
+}
+
+.dt-delete-btn:hover {
+    border-color: var(--danger) !important;
+    color: var(--danger) !important;
+    background: #fef2f2 !important;
+}
