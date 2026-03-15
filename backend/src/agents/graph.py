@@ -32,10 +32,21 @@ async def agent_node(state: AgentState) -> AgentState:
     The core reasoning node. Prepends the system prompt and invokes the LLM.
     The LLM decides whether to call a tool or respond directly.
     """
-    system_message = SystemMessage(content=HCP_AGENT_SYSTEM_PROMPT)
-    messages_with_system = [system_message] + state["messages"]
-    response = await llm_with_tools.ainvoke(messages_with_system)
-    return {"messages": [response]}
+    try :
+        print("🔵 agent_node called")
+        print("📨 Messages count:", len(state["messages"]))
+        print("📨 Last message:", state["messages"][-1].content)
+        system_message = SystemMessage(content=HCP_AGENT_SYSTEM_PROMPT)
+        messages_with_system = [system_message] + state["messages"]
+        response = await llm_with_tools.ainvoke(messages_with_system)
+        print("✅ LLM response:", response.content)
+        print("🔧 Tool calls:", response.tool_calls if hasattr(response, "tool_calls") else "None")
+        return {"messages": [response]}
+    except Exception as e:
+        import traceback
+        print("❌ LLM ERROR:\n", traceback.format_exc())
+        raise  # re-raise so it bubbles up properly
+
 
 
 # ── 3. Build the StateGraph ──────────────────────────────────────────────────

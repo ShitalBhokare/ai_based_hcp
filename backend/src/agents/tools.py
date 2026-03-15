@@ -183,66 +183,96 @@ async def edit_interaction(
 # ──────────────────────────────────────────────
 # Tool 3 — Get Interactions
 # ──────────────────────────────────────────────
-@tool
-async def get_interactions(interaction_id: str = "") -> str:
-    """
-    Retrieve HCP interactions directly from the database.
-    Fetches a specific record if interaction_id is provided, otherwise returns all.
+# @tool
+# async def get_interactions(interaction_id: str = "") -> str:
+#     """
+#     Retrieve HCP interactions directly from the database.
+#     Fetches a specific record if interaction_id is provided, otherwise returns all.
 
-    Args:
-        interaction_id: Optional UUID of a specific interaction to retrieve.
+#     Args:
+#         interaction_id: Optional UUID of a specific interaction to retrieve.
+
+#     Returns:
+#         JSON-formatted string of the interaction(s) or an error message.
+#     """
+#     try:
+#         async with AsyncSessionLocal() as db:
+#             if interaction_id:
+#                 result = await db.execute(
+#                     select(Interaction).where(
+#                         Interaction.interaction_id == interaction_id
+#                     )
+#                 )
+#                 record = result.scalar_one_or_none()
+
+#                 if not record:
+#                     return f"ℹ️ No interaction found with ID: {interaction_id}"
+
+#                 return json.dumps(_serialize_interaction(record), indent=2)
+
+#             else:
+#                 result = await db.execute(select(Interaction))
+#                 records = result.scalars().all()
+
+#                 if not records:
+#                     return "ℹ️ No interactions found in the system."
+
+#                 # Return a lightweight list (id + hcp_name) for overview
+#                 return json.dumps(
+#                     [
+#                         {
+#                             "interaction_id": str(r.interaction_id),
+#                             "hcp_name": r.hcp_name,
+#                             "interaction_date": str(r.interaction_date),
+#                             "interaction_type": r.interaction_type,
+#                         }
+#                         for r in records
+#                     ],
+#                     indent=2,
+#                 )
+
+#     except Exception as e:
+#         return f"❌ Failed to fetch interactions: {str(e)}"
+
+
+@tool
+async def get_interactions() -> str:
+    """
+    Retrieve all HCP interactions from the database.
+    Always returns all interactions — no filtering, no ID needed.
+    The assistant will analyze the results and find the relevant record.
 
     Returns:
-        JSON-formatted string of the interaction(s) or an error message.
+        JSON-formatted string of all interactions or an error message.
     """
     try:
         async with AsyncSessionLocal() as db:
-            if interaction_id:
-                result = await db.execute(
-                    select(Interaction).where(
-                        Interaction.interaction_id == interaction_id
-                    )
-                )
-                record = result.scalar_one_or_none()
+            result = await db.execute(select(Interaction))
+            records = result.scalars().all()
 
-                if not record:
-                    return f"ℹ️ No interaction found with ID: {interaction_id}"
+            if not records:
+                return "ℹ️ No interactions found in the system."
 
-                return json.dumps(_serialize_interaction(record), indent=2)
-
-            else:
-                result = await db.execute(select(Interaction))
-                records = result.scalars().all()
-
-                if not records:
-                    return "ℹ️ No interactions found in the system."
-
-                # Return a lightweight list (id + hcp_name) for overview
-                return json.dumps(
-                    [
-                        {
-                            "interaction_id": str(r.interaction_id),
-                            "hcp_name": r.hcp_name,
-                            "interaction_date": str(r.interaction_date),
-                            "interaction_type": r.interaction_type,
-                        }
-                        for r in records
-                    ],
-                    indent=2,
-                )
+            return json.dumps(
+                [_serialize_interaction(r) for r in records],
+                indent=2,
+            )
 
     except Exception as e:
         return f"❌ Failed to fetch interactions: {str(e)}"
-
-
+    
 # ──────────────────────────────────────────────
 # Tool 4 — Summarize Interaction (LLM, no DB)
 # ──────────────────────────────────────────────
+
 @tool
 async def summarize_interaction(raw_notes: str) -> str:
     """
     Generate a concise, professional summary of raw HCP interaction notes using the LLM.
-    Call this before log_interaction to populate the summary field.
+
+    Use this tool ONLY when the user explicitly asks for a summary of notes.
+    Do NOT call log_interaction after this unless the user separately asks to log an interaction.
+    This tool is standalone — it does not trigger any database write.
 
     Args:
         raw_notes: Free-form notes from the field representative.

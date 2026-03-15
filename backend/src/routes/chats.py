@@ -16,35 +16,39 @@ async def chat_with_agent(payload: ChatRequestSchema):
     """
 
     print("Received chat request with message:", payload.message)
+    try:
+        # Reconstruct message history from the frontend payload
+        history = []
+        for msg in payload.history:
+            if msg.role == "user":
+                history.append(HumanMessage(content=msg.content))
+            elif msg.role == "assistant":
+                history.append(AIMessage(content=msg.content))
 
-    # Reconstruct message history from the frontend payload
-    history = []
-    for msg in payload.history:
-        if msg.role == "user":
-            history.append(HumanMessage(content=msg.content))
-        elif msg.role == "assistant":
-            history.append(AIMessage(content=msg.content))
+        # Append the new user message
+        history.append(HumanMessage(content=payload.message))
 
-    # Append the new user message
-    history.append(HumanMessage(content=payload.message))
+        # Invoke the compiled LangGraph agent
+        result = await hcp_agent.ainvoke({"messages": history})
 
-    # Invoke the compiled LangGraph agent
-    result = await hcp_agent.ainvoke({"messages": history})
+        # Extract the final AI response (last message in state)
+        final_messages = result["messages"]
+        reply_message = final_messages[-1]
+        reply_text = (
+            reply_message.content
+            if hasattr(reply_message, "content")
+            else str(reply_message)
+        )
 
-    # Extract the final AI response (last message in state)
-    final_messages = result["messages"]
-    reply_message = final_messages[-1]
-    reply_text = (
-        reply_message.content
-        if hasattr(reply_message, "content")
-        else str(reply_message)
-    )
-
-    # Collect names of any tools that were called during this turn
-    tools_called = []
-    for msg in final_messages:
-        if hasattr(msg, "tool_calls") and msg.tool_calls:
-            for tc in msg.tool_calls:
-                tools_called.append(tc.get("name", "unknown_tool"))
-
-    return ChatResponseSchema(reply=reply_text, tool_calls_made=tools_called)
+        # Collect names of any tools that were called during this turn
+        tools_called = []
+        for msg in final_messages:
+            if hasattr(msg, "tool_calls") and msg.tool_calls:
+                for tc in msg.tool_calls:
+                    tools_called.append(tc.get("name", "unknown_tool"))
+        print("✅ Returning reply:", reply_text[:100])
+        return ChatResponseSchema(reply=reply_text, tool_calls_made=tools_called)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print(e)
